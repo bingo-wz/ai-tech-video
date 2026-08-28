@@ -11,6 +11,10 @@
     "render": "remotion render src/index.ts TechExplainer out/visuals.mp4 --muted",
     "prerender:portable": "npm run font:ensure",
     "render:portable": "NODE_OPTIONS=--require=./scripts/network-interfaces-shim.cjs remotion render src/index.ts TechExplainer out/visuals.mp4 --muted",
+    "prerender:jvm-manim": "npm run font:ensure",
+    "render:jvm-manim": "remotion render src/index.ts JVMManimExplainer out/jvm-manim-visuals.mp4 --muted",
+    "prerender:jvm-manim:portable": "npm run font:ensure",
+    "render:jvm-manim:portable": "NODE_OPTIONS=--require=./scripts/network-interfaces-shim.cjs remotion render src/index.ts JVMManimExplainer out/jvm-manim-visuals.mp4 --muted",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

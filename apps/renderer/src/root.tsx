@@ -2,6 +2,7 @@ import React from "react";
 import {Composition} from "remotion";
 import {defaultTimeline} from "./default-timeline";
 import {TechExplainer} from "./video";
+import {JVMManimExplainer} from "./jvm-manim";
 import type {Timeline} from "./types";
 import "./styles.css";
 
@@ -16,26 +17,37 @@ const assertTimeline = (timeline: Timeline): void => {
 
 export const RemotionRoot: React.FC = () => {
   return (
-    <Composition
-      id="TechExplainer"
-      component={TechExplainer}
-      defaultProps={defaultTimeline}
-      width={defaultTimeline.canvas.width}
-      height={defaultTimeline.canvas.height}
-      fps={defaultTimeline.canvas.fps}
-      durationInFrames={defaultTimeline.duration_frames}
-      calculateMetadata={({props}) => {
-        const timeline = props as Timeline;
-        assertTimeline(timeline);
-        return {
-          width: timeline.canvas.width,
-          height: timeline.canvas.height,
-          fps: timeline.canvas.fps,
-          durationInFrames: Math.ceil(
-            (timeline.duration_ms * timeline.canvas.fps) / 1000
-          )
-        };
-      }}
-    />
+    <>
+      <Composition
+        id="TechExplainer"
+        component={TechExplainer}
+        defaultProps={defaultTimeline}
+        width={defaultTimeline.canvas.width}
+        height={defaultTimeline.canvas.height}
+        fps={defaultTimeline.canvas.fps}
+        durationInFrames={defaultTimeline.duration_frames}
+        calculateMetadata={({props}) => {
+          const timeline = props as Timeline;
+          assertTimeline(timeline);
+          return {width: timeline.canvas.width, height: timeline.canvas.height, fps: timeline.canvas.fps,
+            durationInFrames: Math.ceil((timeline.duration_ms * timeline.canvas.fps) / 1000)};
+        }}
+      />
+      <Composition
+        id="JVMManimExplainer"
+        component={JVMManimExplainer}
+        defaultProps={defaultTimeline}
+        width={defaultTimeline.canvas.width}
+        height={defaultTimeline.canvas.height}
+        fps={defaultTimeline.canvas.fps}
+        durationInFrames={defaultTimeline.duration_frames}
+        calculateMetadata={({props}) => {
+          const timeline = props as Timeline;
+          assertTimeline(timeline);
+          return {width: timeline.canvas.width, height: timeline.canvas.height, fps: timeline.canvas.fps,
+            durationInFrames: Math.ceil((timeline.duration_ms * timeline.canvas.fps) / 1000)};
+        }}
+      />
+    </>
   );
 };

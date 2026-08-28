@@ -8,6 +8,22 @@ The scene plan keeps one JVM container and the same five area objects throughout
 
 `animations/runtime_map.py` is an optional Manim construction clip using the same palette. Render it only when a scene benefits from precise geometric build-up, copy the result under `assets/video/`, and reference that local path from a `video` object in the scene plan.
 
+The full diagram-first episode uses the `JVMManimExplainer` composition. It
+keeps the same five runtime-area objects visible across chapters and explains
+them through construction and transformation rather than slide replacement.
+To retarget the approved clause timing to a one-shot narration and render it:
+
+```bash
+python examples/jvm-runtime/animations/build_one_shot_timeline.py
+npm --prefix apps/renderer run render:jvm-manim:portable -- \
+  --props=../../examples/jvm-runtime/build/timeline-one-shot.json
+python examples/jvm-runtime/animations/compose_one_shot.py
+```
+
+This workflow borrows Manim's diagram-first production method; it does not copy
+3Blue1Brown branding, signature assets, or existing scene designs. Native Manim
+can still be used for isolated clips where Cairo/Pango are available.
+
 After approval:
 
 ```bash
