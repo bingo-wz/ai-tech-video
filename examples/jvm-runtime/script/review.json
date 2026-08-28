@@ -1,0 +1,18 @@
+{
+  "fact_check": {
+    "checked_by": "OpenAI Codex（Oracle 官方一手资料）",
+    "completed": true
+  },
+  "humanizer": {
+    "skill": "qu-ai-wei",
+    "version": "v0.9.0"
+  },
+  "recorded_at": "2026-08-28T04:47:05.570490+00:00",
+  "review_sha256": "98cc85b3f36186ab145c4f16f63f6795f04513cb943b3296f464d55c6bd2477d",
+  "sources": [
+    "https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-2.html",
+    "https://docs.oracle.com/javase/specs/jls/se25/html/jls-17.html#jls-17.4",
+    "https://docs.oracle.com/en/java/javase/25/gctuning/other-considerations.html#GUID-BE9587C9-7E81-43DD-A55B-F2F43448D0F1"
+  ],
+  "version": 1
+}

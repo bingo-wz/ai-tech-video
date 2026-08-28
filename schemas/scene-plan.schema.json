@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ai-tech-video/scene-plan.schema.json",
+  "title": "Audio-anchored scene plan",
+  "type": "object",
+  "required": ["version", "events"],
+  "properties": {
+    "version": {"const": 1},
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "from_segment", "through_segment", "title", "objects"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "from_segment": {"type": "string", "pattern": "^seg-[0-9]{3,}$"},
+          "through_segment": {"type": "string", "pattern": "^seg-[0-9]{3,}$"},
+          "title": {"type": "string"},
+          "transition": {"enum": ["cut", "focus", "camera", "morph"]},
+          "sfx": {"type": "string"},
+          "objects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "kind", "x", "y", "w", "h"],
+              "properties": {
+                "id": {"type": "string", "minLength": 1},
+                "kind": {"enum": ["panel", "box", "label", "circle", "code", "image", "video"]},
+                "label": {"type": "string"},
+                "x": {"type": "number"},
+                "y": {"type": "number"},
+                "w": {"type": "number", "exclusiveMinimum": 0},
+                "h": {"type": "number", "exclusiveMinimum": 0},
+                "opacity": {"type": "number", "minimum": 0, "maximum": 1},
+                "accent": {"type": "boolean"},
+                "asset": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ai-tech-video/review.schema.json",
+  "title": "Humanizer and fact-check record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "recorded_at", "review_sha256", "humanizer", "fact_check", "sources"],
+  "properties": {
+    "version": {"const": 1},
+    "recorded_at": {"type": "string", "format": "date-time"},
+    "review_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "humanizer": {
+      "type": "object",
+      "required": ["skill", "version"],
+      "properties": {
+        "skill": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1}
+      }
+    },
+    "fact_check": {
+      "type": "object",
+      "required": ["completed", "checked_by"],
+      "properties": {
+        "completed": {"const": true},
+        "checked_by": {"type": "string", "minLength": 1}
+      }
+    },
+    "sources": {"type": "array", "items": {"type": "string"}}
+  }
+}

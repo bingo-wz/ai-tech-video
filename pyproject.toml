@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-tech-video"
+version = "0.1.0"
+description = "Approval-gated, audio-timed workflow for short technical explainer videos"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "AI Tech Video contributors"}]
+dependencies = []
+
+[project.scripts]
+techvideo = "techvideo.cli:main"
+
+[tool.setuptools]
+packages = ["techvideo"]

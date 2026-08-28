@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ai-tech-video/approval.schema.json",
+  "title": "Script approval receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "approved_at", "approved_by", "script_sha256", "source_file", "approved_file", "text_characters", "editorial"],
+  "properties": {
+    "version": {"const": 1},
+    "approved_at": {"type": "string", "format": "date-time"},
+    "approved_by": {"type": "string", "minLength": 1},
+    "script_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "source_file": {"type": "string"},
+    "approved_file": {"type": "string"},
+    "text_characters": {"type": "integer", "minimum": 1},
+    "editorial": {
+      "type": "object",
+      "required": ["humanizer_skill", "humanizer_version", "fact_checked_by", "recorded_at"],
+      "properties": {
+        "humanizer_skill": {"type": "string", "minLength": 1},
+        "humanizer_version": {"type": "string", "minLength": 1},
+        "fact_checked_by": {"type": "string", "minLength": 1},
+        "recorded_at": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

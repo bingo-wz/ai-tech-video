@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+node_modules/
+apps/renderer/out/
+apps/renderer/public/
+apps/renderer/src/assets/fonts/NotoSansCJKsc-Regular.otf
+apps/renderer/src/assets/fonts/*.download
+examples/*/build/
+examples/*/script/approved.md
+examples/*/script/approval.json
+*.log
+.DS_Store

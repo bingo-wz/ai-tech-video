@@ -1,0 +1,27 @@
+{
+  "name": "ai-tech-video-renderer",
+  "version": "0.1.0",
+  "private": true,
+  "license": "SEE LICENSE IN ../../THIRD_PARTY_NOTICES.md",
+  "scripts": {
+    "font:ensure": "node scripts/ensure-font.mjs",
+    "prestart": "npm run font:ensure",
+    "start": "remotion studio src/index.ts",
+    "prerender": "npm run font:ensure",
+    "render": "remotion render src/index.ts TechExplainer out/visuals.mp4 --muted",
+    "prerender:portable": "npm run font:ensure",
+    "render:portable": "NODE_OPTIONS=--require=./scripts/network-interfaces-shim.cjs remotion render src/index.ts TechExplainer out/visuals.mp4 --muted",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "typescript": "^5.6.0"
+  }
+}

@@ -1,0 +1,118 @@
+@font-face {
+  font-family: "TechVideo CJK";
+  src: url("./assets/fonts/NotoSansCJKsc-Regular.otf") format("opentype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+}
+
+:root {
+  font-family: "TechVideo CJK", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  color: #f5f7ff;
+  background: #0b1020;
+}
+
+* { box-sizing: border-box; }
+
+.canvas {
+  background:
+    radial-gradient(circle at 22% 12%, rgba(115, 210, 255, 0.12), transparent 32%),
+    radial-gradient(circle at 82% 84%, rgba(167, 139, 250, 0.12), transparent 30%),
+    #0b1020;
+  overflow: hidden;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  background-image:
+    linear-gradient(rgba(168, 176, 200, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168, 176, 200, 0.16) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent 88%);
+}
+
+.topic-kicker {
+  position: absolute;
+  left: 96px;
+  top: 66px;
+  color: #a8b0c8;
+  font-size: 25px;
+  letter-spacing: 0.08em;
+}
+
+.event-title {
+  position: absolute;
+  z-index: 20;
+  left: 96px;
+  top: 108px;
+  max-width: 1450px;
+  font-weight: 760;
+  font-size: 48px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.visual-object {
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: pre-line;
+  border: 2px solid;
+  border-radius: 24px;
+  padding: 28px;
+  font-size: 32px;
+  line-height: 1.35;
+  color: #f5f7ff;
+  background: rgba(20, 27, 49, 0.93);
+}
+
+.visual-panel {
+  z-index: 1;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 30px 42px;
+  color: #a8b0c8;
+  font-size: 25px;
+  background: rgba(20, 27, 49, 0.66);
+}
+
+.visual-label {
+  border-color: transparent !important;
+  background: transparent;
+  box-shadow: none !important;
+  font-size: 58px;
+  font-weight: 780;
+}
+
+.visual-code {
+  justify-content: flex-start;
+  text-align: left;
+  font-family: "JetBrains Mono", "SFMono-Regular", monospace;
+}
+
+.visual-circle { border-radius: 999px; }
+
+.is-accent {
+  background: linear-gradient(145deg, rgba(24, 57, 82, 0.96), rgba(31, 32, 70, 0.96));
+}
+
+.progress-track {
+  position: absolute;
+  z-index: 50;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  background: rgba(168, 176, 200, 0.18);
+}
+
+.progress-value {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #73d2ff, #a78bfa);
+}

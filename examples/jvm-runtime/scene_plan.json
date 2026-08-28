@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "id": "hook",
+      "from_segment": "seg-001",
+      "through_segment": "seg-008",
+      "title": "先分清：运行时数据区 ≠ JMM",
+      "transition": "focus",
+      "objects": [
+        {"id": "jvm-shell", "kind": "panel", "label": "JVM", "x": 960, "y": 540, "w": 1520, "h": 760, "opacity": 0.75},
+        {"id": "topic-title", "kind": "label", "label": "JVM 的“内存模型”到底指什么？", "x": 960, "y": 490, "w": 1240, "h": 180, "accent": true}
+      ]
+    },
+    {
+      "id": "map",
+      "from_segment": "seg-009",
+      "through_segment": "seg-015",
+      "title": "一张共享区与线程私有区的地图",
+      "transition": "morph",
+      "sfx": "soft-whoosh.wav",
+      "objects": [
+        {"id": "jvm-shell", "kind": "panel", "label": "JVM 运行时数据区", "x": 960, "y": 540, "w": 1520, "h": 760},
+        {"id": "pc", "kind": "box", "label": "程序计数器\n线程私有", "x": 460, "y": 390, "w": 280, "h": 160},
+        {"id": "java-stack", "kind": "box", "label": "Java 虚拟机栈\n线程私有", "x": 800, "y": 390, "w": 300, "h": 160},
+        {"id": "native-stack", "kind": "box", "label": "本地方法栈\n线程私有", "x": 1160, "y": 390, "w": 300, "h": 160},
+        {"id": "heap", "kind": "box", "label": "堆\n线程共享", "x": 650, "y": 670, "w": 560, "h": 240},
+        {"id": "method-area", "kind": "box", "label": "方法区\n线程共享", "x": 1280, "y": 670, "w": 560, "h": 240}
+      ]
+    },
+    {
+      "id": "pc-focus",
+      "from_segment": "seg-016",
+      "through_segment": "seg-021",
+      "title": "程序计数器：当前 JVM 指令地址",
+      "transition": "focus",
+      "sfx": "soft-tick.wav",
+      "objects": [
+        {"id": "jvm-shell", "kind": "panel", "label": "JVM 运行时数据区", "x": 960, "y": 540, "w": 1520, "h": 760},
+        {"id": "pc", "kind": "box", "label": "程序计数器\n当前 JVM 指令地址", "x": 750, "y": 525, "w": 650, "h": 330, "accent": true},
+        {"id": "java-stack", "kind": "box", "label": "Java 虚拟机栈", "x": 1280, "y": 360, "w": 300, "h": 140, "opacity": 0.35},
+        {"id": "native-stack", "kind": "box", "label": "本地方法栈", "x": 1280, "y": 540, "w": 300, "h": 140, "opacity": 0.35},
+        {"id": "heap", "kind": "box", "label": "堆", "x": 1120, "y": 760, "w": 300, "h": 140, "opacity": 0.35},
+        {"id": "method-area", "kind": "box", "label": "方法区", "x": 1460, "y": 760, "w": 300, "h": 140, "opacity": 0.35}
+      ]
+    },
+    {
+      "id": "stack-focus",
+      "from_segment": "seg-022",
+      "through_segment": "seg-036",
+      "title": "虚拟机栈：一次方法调用，一个栈帧",
+      "transition": "camera",
+      "sfx": "soft-whoosh.wav",
+      "objects": [
+        {"id": "jvm-shell", "kind": "panel", "label": "JVM 运行时数据区", "x": 960, "y": 540, "w": 1520, "h": 760},
+        {"id": "pc", "kind": "box", "label": "程序计数器", "x": 420, "y": 320, "w": 260, "h": 120, "opacity": 0.35},
+        {"id": "java-stack", "kind": "box", "label": "Java 虚拟机栈\n栈帧 3\n栈帧 2\n栈帧 1", "x": 860, "y": 535, "w": 560, "h": 500, "accent": true},
+        {"id": "native-stack", "kind": "box", "label": "本地方法栈", "x": 1390, "y": 320, "w": 280, "h": 120, "opacity": 0.35},
+        {"id": "heap", "kind": "box", "label": "堆", "x": 1280, "y": 650, "w": 360, "h": 150, "opacity": 0.35},
+        {"id": "method-area", "kind": "box", "label": "方法区", "x": 1280, "y": 830, "w": 360, "h": 130, "opacity": 0.35}
+      ]
+    },
+    {
+      "id": "heap-focus",
+      "from_segment": "seg-037",
+      "through_segment": "seg-041",
+      "title": "堆：实例、数组与垃圾收集",
+      "transition": "focus",
+      "sfx": "soft-whoosh.wav",
+      "objects": [
+        {"id": "jvm-shell", "kind": "panel", "label": "JVM 运行时数据区", "x": 960, "y": 540, "w": 1520, "h": 760},
+        {"id": "pc", "kind": "box", "label": "程序计数器", "x": 400, "y": 320, "w": 250, "h": 120, "opacity": 0.35},
+        {"id": "java-stack", "kind": "box", "label": "Java 虚拟机栈", "x": 700, "y": 320, "w": 280, "h": 120, "opacity": 0.35},
+        {"id": "native-stack", "kind": "box", "label": "本地方法栈", "x": 1040, "y": 320, "w": 280, "h": 120, "opacity": 0.35},
+        {"id": "heap", "kind": "box", "label": "堆\n类实例与数组\nGC 管理", "x": 890, "y": 650, "w": 760, "h": 390, "accent": true},
+        {"id": "method-area", "kind": "box", "label": "方法区", "x": 1430, "y": 650, "w": 330, "h": 210, "opacity": 0.35}
+      ]
+    },
+    {
+      "id": "method-focus",
+      "from_segment": "seg-042",
+      "through_segment": "seg-056",
+      "title": "方法区是规范概念，元空间是常见实现",
+      "transition": "camera",
+      "sfx": "soft-tick.wav",
+      "objects": [
+        {"id": "jvm-shell", "kind": "panel", "label": "JVM 运行时数据区", "x": 960, "y": 540, "w": 1520, "h": 760},
+        {"id": "pc", "kind": "box", "label": "程序计数器", "x": 390, "y": 320, "w": 240, "h": 110, "opacity": 0.28},
+        {"id": "java-stack", "kind": "box", "label": "Java 虚拟机栈", "x": 680, "y": 320, "w": 260, "h": 110, "opacity": 0.28},
+        {"id": "native-stack", "kind": "box", "label": "本地方法栈", "x": 990, "y": 320, "w": 260, "h": 110, "opacity": 0.28},
+        {"id": "heap", "kind": "box", "label": "堆", "x": 500, "y": 650, "w": 330, "h": 210, "opacity": 0.35},
+        {"id": "method-area", "kind": "box", "label": "方法区（规范概念）\nHotSpot / JDK 8+ 类元数据\n元空间（本地内存）", "x": 1110, "y": 650, "w": 850, "h": 390, "accent": true}
+      ]
+    },
+    {
+      "id": "native-focus",
+      "from_segment": "seg-057",
+      "through_segment": "seg-062",
+      "title": "本地方法栈：由 JVM 实现选择",
+      "transition": "focus",
+      "sfx": "soft-whoosh.wav",
+      "objects": [
+        {"id": "jvm-shell", "kind": "panel", "label": "JVM 运行时数据区", "x": 960, "y": 540, "w": 1520, "h": 760},
+        {"id": "pc", "kind": "box", "label": "程序计数器", "x": 380, "y": 310, "w": 240, "h": 110, "opacity": 0.3},
+        {"id": "java-stack", "kind": "box", "label": "Java 虚拟机栈\nJava 方法", "x": 650, "y": 580, "w": 430, "h": 360, "opacity": 0.55},
+        {"id": "native-stack", "kind": "box", "label": "本地方法栈\nNative 方法\n实现可选", "x": 1210, "y": 580, "w": 520, "h": 360, "accent": true},
+        {"id": "heap", "kind": "box", "label": "堆", "x": 1450, "y": 310, "w": 250, "h": 110, "opacity": 0.3},
+        {"id": "method-area", "kind": "box", "label": "方法区", "x": 1450, "y": 820, "w": 250, "h": 110, "opacity": 0.3}
+      ]
+    },
+    {
+      "id": "summary",
+      "from_segment": "seg-063",
+      "through_segment": "seg-071",
+      "title": "一张图记住共享与私有",
+      "transition": "morph",
+      "sfx": "soft-tick.wav",
+      "objects": [
+        {"id": "jvm-shell", "kind": "panel", "label": "JVM 运行时数据区", "x": 960, "y": 540, "w": 1520, "h": 760},
+        {"id": "pc", "kind": "box", "label": "程序计数器\n线程私有", "x": 460, "y": 390, "w": 280, "h": 160, "accent": true},
+        {"id": "java-stack", "kind": "box", "label": "Java 虚拟机栈\n线程私有", "x": 800, "y": 390, "w": 300, "h": 160, "accent": true},
+        {"id": "native-stack", "kind": "box", "label": "本地方法栈\n线程私有 / 实现可选", "x": 1160, "y": 390, "w": 300, "h": 160, "accent": true},
+        {"id": "heap", "kind": "box", "label": "堆\n线程共享", "x": 650, "y": 670, "w": 560, "h": 240, "accent": true},
+        {"id": "method-area", "kind": "box", "label": "方法区\n线程共享", "x": 1280, "y": 670, "w": 560, "h": 240, "accent": true}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+[project]
+id = "jvm-runtime-areas"
+topic = "JVM 运行时数据区到底有哪些"
+
+[video]
+width = 1920
+height = 1080
+fps = 30
+progress_bar = true
+subtitle_mode = "burn"
+bgm = false
+
+[voice]
+model = "speech-2.6-turbo"
+voice_id = "Podcast_girl"
+speed = 1.0
+volume = 1.0
+pitch = 0
+sample_rate = 32000
+bitrate = 128000
+audio_format = "wav"
+channel = 1
+
+[workflow]
+require_script_approval = true
+
+[paths]
+renderer_manifest = "../../apps/renderer/public/timeline.json"

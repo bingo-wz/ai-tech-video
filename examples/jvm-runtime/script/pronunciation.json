@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "tone": [
+    "JVM/J V M",
+    "JMM/J M M",
+    "JDK/J D K",
+    "HotSpot/Hot Spot",
+    "StackOverflowError/Stack Overflow Error"
+  ],
+  "note": "MiniMax pronunciation_dict.tone mappings for the approved JVM episode. Verify them with the one-segment audition before full synthesis."
+}

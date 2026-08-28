@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Tech Video"
+  short_description: "Create accurate, approved, timeline-driven technical videos"
+  default_prompt: "Use $ai-tech-video to turn my topic into a fact-checked 16:9 technical explainer, stopping for my explicit approval before any TTS."

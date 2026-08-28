@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ai-tech-video/segments.schema.json",
+  "title": "Punctuation-delimited narration segments",
+  "type": "object",
+  "required": ["version", "source_sha256", "segmentation", "segments"],
+  "properties": {
+    "version": {"const": 1},
+    "source_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "segmentation": {"const": "punctuation-v1"},
+    "segments": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "text", "pause_ms", "text_sha256", "status"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^seg-[0-9]{3,}$"},
+          "text": {"type": "string", "minLength": 1},
+          "pause_ms": {"type": "integer", "minimum": 0},
+          "text_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "status": {"enum": ["pending", "ready"]},
+          "audio_file": {"type": "string"},
+          "duration_ms": {"type": "integer", "minimum": 1}
+        }
+      }
+    }
+  }
+}
